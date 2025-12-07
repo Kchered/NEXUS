@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS LOUNGE | Лаунж & Кибер Клуб</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    <style>
+        /* CSS Reset и глобальные переменные */
+        :root {
+            --primary-color: #00f3ff;
+            --secondary-color: #9d00ff;
+            --accent-1: #ff00c8;
+            --accent-2: #00ff96;
+            --accent-3: #ff9600;
+            --dark-bg: #0a0a0f;
+            --darker-bg: #050510;
+            --light-bg: rgba(20, 25, 40, 0.9);
+            --light-text: #f0f0f0;
+            --dark-text: #0a0a0f;
+            --card-bg: rgba(20, 25, 40, 0.7);
+            --glass-bg: rgba(15, 20, 35, 0.85);
+            --border-color: rgba(0, 243, 255, 0.3);
+            --shadow-glow: rgba(0, 243, 255, 0.4);
+            --shadow-deep: rgba(0, 0, 0, 0.6);
+            --gradient-primary: linear-gradient(135deg, #00f3ff, #9d00ff);
+            --gradient-secondary: linear-gradient(135deg, #ff00c8, #ff9600);
+            --gradient-dark: linear-gradient(135deg, #0a0a0f, #0f1520);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0, 243, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(157, 0, 255, 0.05) 0%, transparent 50%);
+        }
+
+        h1, h2, h3, h4, .logo, .neuromorphic-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            text-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #a0a0c0;
+        }
+
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Голографический текст */
+        .holographic-text {
+            font-size: 4rem;
+            font-weight: 900;
+            color: transparent;
+            background: linear-gradient(90deg, #00f3ff, #ff00c8, #00ff96, #ff9600, #00f3ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: hologram 8s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 243, 255, 0.4);
+            position: relative;
+            letter-spacing: 2px;
+        }
+
+        .holographic-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(90deg, #00f3ff, #ff00c8, #00ff96, #ff9600, #00f3ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: blur(15px);
+            opacity: 0.7;
+            animation: hologram 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes hologram {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Нейроморфные кнопки */
+        .neuromorphic-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 32px;
+            color: var(--light-text);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .neuromorphic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .neuromorphic-btn:hover::before {
+            left: 100%;
+        }
+
+        .neuromorphic-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 30px var(--shadow-deep),
+                0 0 30px var(--shadow-glow),
+                inset 0 0 20px rgba(0, 243, 255, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .neuromorphic-btn:active {
+            transform: translateY(1px);
+            box-shadow: 
+                0 5px 15px var(--shadow-deep),
+                inset 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .neuromorphic-btn.primary {
+            background: var(--gradient-primary);
+            color: var(--dark-text);
+            font-weight: 700;
+            border: none;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .logo:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 8px 0;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a.franchise-link {
+            background: var(--gradient-primary);
+            padding: 8px 20px;
+            border-radius: 25px;
+            color: var(--dark-text);
+            font-weight: 700;
+        }
+
+        .nav-links a.franchise-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px var(--shadow-glow);
+        }
+
+        .cta-button {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--dark-text);
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover::after {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px var(--shadow-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--gradient-dark);
+        }
+
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            padding: 0 20px;
+            margin-top: 150px;
+        }
+
+        .hero-content h1 {
+            font-size: 5.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 8px;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .glitch {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { 
+                text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                            -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
+                            0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            14% { 
+                text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                            -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
+                            0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            15% { text-shadow: none; }
+            16% { 
+                text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                            0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                            -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            49% { 
+                text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                            0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                            -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            50% { text-shadow: none; }
+            99% { text-shadow: none; }
+            100% { 
+                text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                            -0.05em -0.025em 0 rgba(0, 255, 0, 0.75),
+                            0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            color: #a0a0c0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background: var(--gradient-primary);
+            color: var(--dark-text);
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px var(--shadow-glow);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--primary-color);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 2;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .scroll-down:hover {
+            opacity: 1;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* О нас */
+        .about {
+            background: linear-gradient(180deg, transparent 0%, rgba(15, 20, 40, 0.3) 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 50px 35px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.5s;
+        }
+
+        .about-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .about-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 
+                0 25px 50px var(--shadow-deep),
+                0 0 60px rgba(0, 243, 255, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 15px rgba(0, 243, 255, 0.3));
+        }
+
+        .about-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-card p {
+            color: #b0b0d0;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* ========== ИСПРАВЛЕННЫЙ INTERACTIVE MAP ========== */
+        .interactive-map-section {
+            background: linear-gradient(135deg, #0a0a15 0%, #0f1525 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-map-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 243, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(157, 0, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .map-container {
+            max-width: 1400px;
+            margin: 60px auto 0;
+            display: block;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            position: relative;
+        }
+
+        .cyber-map {
+            aspect-ratio: 16/9;
+            background: rgba(10, 15, 30, 0.6);
+            border-radius: 25px;
+            border: 2px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 20px 60px var(--shadow-deep),
+                inset 0 0 100px rgba(0, 243, 255, 0.05);
+        }
+
+        .zone {
+            position: absolute;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            border: 2px solid transparent;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .zone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(0, 243, 255, 0.1) 0%, 
+                rgba(157, 0, 255, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .zone.gaming { border-color: rgba(0, 243, 255, 0.3); }
+        .zone.lounge { border-color: rgba(255, 0, 200, 0.3); }
+        .zone.vr { border-color: rgba(0, 255, 150, 0.3); }
+        .zone.bar { border-color: rgba(255, 150, 0, 0.3); }
+
+        .zone:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 40px rgba(0, 243, 255, 0.3),
+                0 0 60px rgba(0, 243, 255, 0.2);
+            border-color: var(--primary-color);
+            z-index: 10;
+        }
+
+        .zone:hover::before {
+            opacity: 1;
+        }
+
+        .zone.active {
+            border-color: var(--primary-color);
+            box-shadow: 
+                0 0 40px rgba(0, 243, 255, 0.5),
+                inset 0 0 40px rgba(0, 243, 255, 0.1);
+            animation: pulse 2s infinite;
+        }
+
+        .zone-content {
+            padding: 25px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .zone-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .zone-hint {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            opacity: 0;
+            transition: opacity 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .zone:hover .zone-hint {
+            opacity: 1;
+        }
+
+        .zone-info-panel {
+            background: var(--glass-bg);
+            border-radius: 25px;
+            border: 2px solid var(--border-color);
+            padding: 35px;
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 20px 60px var(--shadow-deep),
+                inset 0 0 100px rgba(0, 243, 255, 0.05);
+            margin-top: 30px;
+        }
+
+        .zone-info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .zone-info-header h3 {
+            font-size: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .zone-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff4757;
+            position: relative;
+        }
+
+        .status-indicator::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 71, 87, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.online {
+            background: #2ed573;
+        }
+
+        .status-indicator.online::after {
+            background: rgba(46, 213, 115, 0.3);
+        }
+
+        .status-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .zone-3d-view {
+            height: 220px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+        .zone-details {
+            margin-top: 25px;
+        }
+
+        .zone-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .zone-description {
+            color: #b0b0d0;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .zone-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .stat {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #a0a0c0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .book-zone-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-zone-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .book-zone-btn:hover::before {
+            left: 100%;
+        }
+
+        .book-zone-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 243, 255, 0.4);
+        }
+
+        .book-zone-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .map-legend {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: var(--glass-bg);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            gap: 25px;
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--border-color);
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .legend-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legend-color::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(0, 243, 255, 0.6) 0%, 
+                rgba(157, 0, 255, 0.6) 100%);
+        }
+
+        .legend-color.gaming::before { background: linear-gradient(135deg, #00f3ff, #9d00ff); }
+        .legend-color.lounge::before { background: linear-gradient(135deg, #ff00c8, #ff9600); }
+        .legend-color.vr::before { background: linear-gradient(135deg, #00ff96, #0099ff); }
+        .legend-color.bar::before { background: linear-gradient(135deg, #ff9600, #ff0066); }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            animation: scan 4s linear infinite;
+            opacity: 0.7;
+            z-index: 5;
+            filter: blur(1px);
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        /* ========== ИСПРАВЛЕННЫЙ PC CONFIGURATOR ========== */
+        .configurator-section {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .configurator-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 243, 255, 0.1) 0%, transparent 70%);
+            filter: blur(100px);
+            opacity: 0.3;
+        }
+
+        .configurator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pc-visualization {
+            background: var(--glass-bg);
+            border-radius: 30px;
+            padding: 40px;
+            border: 2px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 25px 75px var(--shadow-deep),
+                inset 0 0 80px rgba(0, 243, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pc-3d-view {
+            flex: 1;
+            min-height: 350px;
+            background: 
+                linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(30, 30, 60, 0.6)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><path d="M0 0h40v40H0z" fill="none"/><path d="M20 0v40M0 20h40" stroke="rgba(0,243,255,0.1)" stroke-width="1"/></svg>');
+            border-radius: 20px;
+            position: relative;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pc-base {
+            width: 200px;
+            height: 120px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.5),
+                inset 0 0 30px rgba(0, 243, 255, 0.1);
+        }
+
+        .pc-base::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(0, 243, 255, 0.3);
+            border-radius: 5px;
+        }
+
+        .pc-gpu, .pc-cpu, .pc-ram, .pc-cooling {
+            position: absolute;
+            background: linear-gradient(135deg, #00f3ff, #9d00ff);
+            border-radius: 5px;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .pc-gpu {
+            width: 60px;
+            height: 20px;
+            top: 30px;
+            left: 70px;
+        }
+
+        .pc-cpu {
+            width: 40px;
+            height: 40px;
+            top: 40px;
+            left: 80px;
+            border-radius: 50%;
+        }
+
+        .rotation-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .rotation-controls .neuromorphic-btn {
+            min-width: 80px;
+            padding: 12px 20px;
+        }
+
+        .specs-display {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .spec-item {
+            text-align: center;
+        }
+
+        .spec-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #a0a0c0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .spec-value {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .configurator-panel {
+            background: var(--glass-bg);
+            border-radius: 30px;
+            padding: 40px;
+            border: 2px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 25px 75px var(--shadow-deep),
+                inset 0 0 80px rgba(0, 243, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .config-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+
+        .config-tab {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid transparent;
+            color: var(--light-text);
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .config-tab:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .config-tab.active {
+            background: var(--gradient-primary);
+            color: var(--dark-text);
+            font-weight: 700;
+            border-color: transparent;
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .config-options {
+            flex: 1;
+            overflow-y: auto;
+            max-height: 400px;
+            padding-right: 10px;
+        }
+
+        .config-options::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .config-options::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .config-options::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+        .option-card {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-primary);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .option-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .option-card:hover {
+            transform: translateX(10px);
+            border-color: var(--primary-color);
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary-color);
+            background: rgba(0, 243, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .option-card.selected::before {
+            transform: scaleY(1);
+        }
+
+        .option-icon {
+            font-size: 2.5rem;
+            min-width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 243, 255, 0.1);
+            border-radius: 12px;
+            border: 2px solid rgba(0, 243, 255, 0.3);
+        }
+
+        .option-info {
+            flex: 1;
+        }
+
+        .option-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .option-specs {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .option-price {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .option-selector {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .option-card.selected .option-selector::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+        }
+
+        .config-summary {
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid var(--border-color);
+        }
+
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-header h3 {
+            font-size: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .total-price {
+            text-align: right;
+        }
+
+        .price-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #a0a0c0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-value {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-shadow: 0 0 30px rgba(0, 243, 255, 0.7);
+        }
+
+        .selected-components {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .selected-component {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .selected-component:last-child {
+            border-bottom: none;
+        }
+
+        .selected-component .component-price {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .config-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .config-actions .neuromorphic-btn {
+            padding: 16px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-book {
+            grid-column: span 2;
+            background: var(--gradient-primary);
+            color: var(--dark-text);
+            font-weight: 700;
+        }
+
+        /* ========== ИСПРАВЛЕННЫЙ AR MENU ========== */
+        .ar-menu-section {
+            background: linear-gradient(135deg, #0a0a15 0%, #1a1a3e 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 1500px;
+        }
+
+        .ar-menu-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(255, 0, 200, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(0, 255, 150, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .ar-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ar-viewport {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .ar-scene {
+            height: 500px;
+            background: 
+                linear-gradient(135deg, rgba(15, 20, 40, 0.9), rgba(25, 30, 60, 0.9)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M30 0v60M0 30h60" stroke="rgba(0,243,255,0.1)" stroke-width="1"/></svg>');
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            box-shadow: 
+                0 25px 75px var(--shadow-deep),
+                inset 0 0 100px rgba(0, 243, 255, 0.1);
+        }
+
+        .cocktail-model {
+            position: relative;
+            width: 150px;
+            height: 300px;
+            background: linear-gradient(135deg, 
+                rgba(0, 243, 255, 0.8) 0%, 
+                rgba(157, 0, 255, 0.8) 100%);
+            border-radius: 15px 15px 75px 75px;
+            transform-style: preserve-3d;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(5deg); }
+        }
+
+        .liquid-layer {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            right: 10px;
+            bottom: 20px;
+            background: linear-gradient(135deg, 
+                rgba(0, 243, 255, 0.6) 0%, 
+                rgba(157, 0, 255, 0.6) 100%);
+            border-radius: 10px 10px 60px 60px;
+            overflow: hidden;
+        }
+
+        .liquid-layer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: linear-gradient(135deg, 
+                transparent 30%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                transparent 70%);
+            animation: liquidFlow 4s linear infinite;
+        }
+
+        @keyframes liquidFlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ice-cubes {
+            position: absolute;
+            bottom: 60px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .ice-cube {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 5px;
+            animation: iceFloat 3s ease-in-out infinite;
+            filter: blur(1px);
+        }
+
+        .ice-cube:nth-child(2) { animation-delay: 0.5s; }
+        .ice-cube:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes iceFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+
+        .glass-reflection {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 100px;
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.2), 
+                rgba(255, 255, 255, 0.1), 
+                transparent);
+            border-radius: 5px;
+            transform: skewX(-20deg);
+        }
+
+        .ar-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .ar-btn {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        .cocktail-menu {
+            background: var(--glass-bg);
+            border-radius: 30px;
+            padding: 40px;
+            border: 3px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 25px 75px var(--shadow-deep),
+                inset 0 0 100px rgba(0, 243, 255, 0.05);
+            
+        }
+
+        .cocktail-menu2 {
+            display: flex;
+            background: var(--glass-bg);
+            border-radius: 30px;
+            padding: 40px;
+            border: 3px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            width: auto;
+            margin: auto;
+            position: absolute;
+            margin-top: 600px;
+            gap: 50px;
+            box-shadow: 
+                0 25px 75px var(--shadow-deep),
+                inset 0 0 100px rgba(0, 243, 255, 0.05);   
+        }
+
+        .menu-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+        }
+
+        .filter-btn.active {
+            background: var(--gradient-primary);
+            color: var(--dark-text);
+            font-weight: 700;
+        }
+
+        .cocktail-grid {
+            display: grid;
+            gap: 25px;
+        }
+
+        .cocktail-card {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .cocktail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .cocktail-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .cocktail-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 
+                0 20px 40px var(--shadow-deep),
+                0 0 50px rgba(0, 243, 255, 0.3);
+        }
+
+        .cocktail-preview {
+            height: 150px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cocktail-preview::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(0, 243, 255, 0.3) 0%, 
+                rgba(157, 0, 255, 0.3) 100%);
+        }
+
+        .cocktail-info {
+            padding: 25px;
+        }
+
+        .cocktail-info h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .cocktail-desc {
+            color: #b0b0d0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .cocktail-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cocktail-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .cocktail-abv {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .view-ar-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 0 0 18px 18px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--dark-text);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .view-ar-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .view-ar-btn:hover::before {
+            left: 100%;
+        }
+
+        .view-ar-btn:hover {
+            letter-spacing: 3px;
+        }
+
+        .hologram-effect {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #00f3ff, #ff00c8);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: hologramPulse 2s infinite;
+        }
+
+        
+
+        @keyframes hologramPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Франшиза */
+        .franchise {
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a3e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .franchise::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(0, 243, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(157, 0, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .franchise-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .franchise-text h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 243, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #a0a0c0;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .franchise-list {
+            list-style: none;
+            margin: 30px 0 40px;
+        }
+
+        .franchise-list li {
+            margin-bottom: 20px;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.1rem;
+            color: #b0b0d0;
+            line-height: 1.6;
+        }
+
+        .franchise-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        .franchise-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .franchise-stats p {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .franchise-stats strong {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .franchise-form {
+            background: var(--glass-bg);
+            padding: 50px 40px;
+            border-radius: 30px;
+            border: 3px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 25px 75px var(--shadow-deep),
+                inset 0 0 100px rgba(0, 243, 255, 0.05);
+        }
+
+        .franchise-form h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .franchise-form input,
+        .franchise-form textarea {
+            width: 100%;
+            padding: 18px 20px;
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: var(--light-text);
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .franchise-form input:focus,
+        .franchise-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        .franchise-form textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 20px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 243, 255, 0.4);
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 25px;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .map-container,
+            .configurator-container,
+            .ar-container,
+            .franchise-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .zone-info-panel {
+                order: -1;
+            }
+            
+            .map-legend {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            .config-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-book {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+            
+            .holographic-text {
+                font-size: 2.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .franchise-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 20px;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+                letter-spacing: 4px;
+            }
+            
+            .holographic-text {
+                font-size: 2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .zone-stats {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .rotation-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .specs-display {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .menu-filters {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 60px 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+            
+            .holographic-text {
+                font-size: 1.5rem;
+            }
+            
+            .btn-primary {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+            
+            .about-card {
+                padding: 30px 20px;
+            }
+            
+            .zone-info-panel,
+            .configurator-panel,
+            .cocktail-menu,
+            .cocktail-menu2,
+            .franchise-form {
+                padding: 25px 20px;
+            }
+            
+            .franchise-text h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="logo">NEXUS</div>
+        <ul class="nav-links">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">Опыт</a></li>
+            <li><a href="#interactive-map">Карта</a></li>
+            <li><a href="#pc-configurator">Конфигуратор</a></li>
+            <li><a href="#ar-menu">AR Меню</a></li>
+            <li><a href="#franchise" class="franchise-link">Франшиза</a></li>
+        </ul>
+        <button class="cta-button">Забронировать</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <canvas id="particleCanvas"></canvas>
+        <div class="hero-content">
+            <h1 class="glitch">NEXUS LOUNGE</h1>
+            <p class="holographic-text" data-text="ГДЕ ТЕХНОЛОГИИ ВСТРЕЧАЮТСЯ С КОМФОРТОМ">
+                ГДЕ ТЕХНОЛОГИИ ВСТРЕЧАЮТСЯ С КОМФОРТОМ
+            </p>
+            <p class="hero-subtitle">Футуристичный кибер-клуб нового поколения с дополненной реальностью, премиум игровыми станциями и авторским лаунжем</p>
+            <a href="#about" class="btn-primary">Исследовать миры</a>
+        </div>
+        <div class="scroll-down" onclick="scrollToSection('#about')">↓</div>
+    </section>
+
+    <!-- О нас -->
+    <section id="about" class="about">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Уникальный <span class="gradient-text">Опыт</span></h2>
+            <p class="section-subtitle">Совмещаем передовые технологии с премиум комфортом в атмосфере киберпанк-будущего</p>
+        </div>
+        
+        <div class="about-grid">
+            <div class="about-card" data-aos="fade-up">
+                <div class="card-icon">🎮</div>
+                <h3>Кибер-арена</h3>
+                <p>Мощные RTX 4090, 240 Гц мониторы, профессиональная периферия и гарантированный низкий пинг. Турнирное оборудование для киберспорта мирового уровня.</p>
+            </div>
+            <div class="about-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon">🍹</div>
+                <h3>Премиум лаунж</h3>
+                <p>Авторские коктейли от топ-миксологов, премиум кальяны, комфортные зоны для общения и релакса в футуристичном интерьере с неоновой подсветкой.</p>
+            </div>
+            <div class="about-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon">👥</div>
+                <h3>Комьюнити</h3>
+                <p>Турниры, тематические вечера, просмотры киберспорта. Место для своей тусовки с регулярными ивентами, воркшопами и закрытыми мероприятиями.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map -->
+    <section id="interactive-map" class="interactive-map-section">
+        <div class="scan-line"></div>
+        <div class="section-header" data-aos="fade-up">
+            <h2>Исследуй <span class="gradient-text">Пространство</span></h2>
+            <p class="section-subtitle">Кликни на зону для иммерсивного 3D просмотра и бронирования</p>
+        </div>
+        
+        <div class="map-container">
+            <div class="cyber-map" id="cyberMap">
+                <!-- Зоны будут добавлены через JS -->
+            </div>
+            
+            <div class="zone-info-panel" id="zoneInfo">
+                <div class="zone-info-header">
+                    <h3>Выберите зону</h3>
+                    <div class="zone-status">
+                        <div class="status-indicator"></div>
+                        <span class="status-text">OFFLINE</span>
+                    </div>
+                </div>
+                <div class="zone-info-content">
+                    <div class="zone-preview">
+                        <div class="zone-3d-view" id="zone3dView">
+                            <div class="grid-overlay"></div>
+                        </div>
+                    </div>
+                    <div class="zone-details">
+                        <h4 class="zone-title">-</h4>
+                        <p class="zone-description">Выберите зону на карте для просмотра подробной информации, статистики и бронирования</p>
+                        <div class="zone-stats">
+                            <div class="stat">
+                                <div class="stat-label">Мест</div>
+                                <div class="stat-value">-</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-label">Рейтинг</div>
+                                <div class="stat-value">-</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-label">Оборудование</div>
+                                <div class="stat-value">-</div>
+                            </div>
+                        </div>
+                        <button class="book-zone-btn" disabled>Забронировать</button>
+                    </div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </section>
+
+    <!-- PC Configurator -->
+    <section id="pc-configurator" class="configurator-section">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Собери свой <span class="gradient-text">Кибер-Риг</span></h2>
+            <p class="section-subtitle">Настройте идеальную игровую конфигурацию с реальным 3D просмотром</p>
+        </div>
+
+        <div class="configurator-container">
+            <div class="pc-visualization" data-aos="fade-right">
+                <div class="pc-3d-view" id="pc3dView">
+                    <div class="pc-base"></div>
+                    <div class="pc-gpu" id="gpuModel"></div>
+                    <div class="pc-cpu" id="cpuModel"></div>
+                    <div class="pc-ram" id="ramModel"></div>
+                    <div class="pc-cooling" id="coolingModel"></div>
+                </div>
+                
+                <div class="rotation-controls">
+                    <button class="neuromorphic-btn rotate-btn" data-axis="x">↻ X</button>
+                    <button class="neuromorphic-btn rotate-btn" data-axis="y">↻ Y</button>
+                    <button class="neuromorphic-btn rotate-btn" data-axis="z">↻ Z</button>
+                    <button class="neuromorphic-btn reset-btn">⟲ Сброс</button>
+                </div>
+                
+                <div class="specs-display">
+                    <div class="spec-item">
+                        <span class="spec-label">FPS (AVG)</span>
+                        <span class="spec-value" id="fpsCounter">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Benchmark</span>
+                        <span class="spec-value" id="benchmarkScore">-</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Цена/час</span>
+                        <span class="spec-value" id="pricePerHour">- ₽</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="configurator-panel" data-aos="fade-left">
+                <div class="config-tabs">
+                    <button class="config-tab active" data-tab="cpu">CPU</button>
+                    <button class="config-tab" data-tab="gpu">GPU</button>
+                    <button class="config-tab" data-tab="ram">RAM</button>
+                    <button class="config-tab" data-tab="cooling">Cooling</button>
+                    <button class="config-tab" data-tab="peripherals">Peripherals</button>
+                </div>
+
+                <div class="config-content">
+                    <div class="config-options active" id="cpuOptions">
+                        <div class="option-card" data-option="i9-14900k" data-price="500">
+                            <div class="option-icon">🔥</div>
+                            <div class="option-info">
+                                <h4>Intel Core i9-14900K</h4>
+                                <p class="option-specs">24 ядра (8P+16E), до 5.8 GHz, 36MB кэш</p>
+                                <div class="option-price">+500 ₽/час</div>
+                            </div>
+                            <div class="option-selector"></div>
+                        </div>
+                        <div class="option-card" data-option="ryzen-7950x" data-price="450">
+                            <div class="option-icon">⚡</div>
+                            <div class="option-info">
+                                <h4>AMD Ryzen 9 7950X</h4>
+                                <p class="option-specs">16 ядер, до 5.7 GHz, 64MB кэш, 5nm</p>
+                                <div class="option-price">+450 ₽/час</div>
+                            </div>
+                            <div class="option-selector"></div>
+                        </div>
+                        <div class="option-card" data-option="i7-14700k" data-price="350">
+                            <div class="option-icon">⚙️</div>
+                            <div class="option-info">
+                                <h4>Intel Core i7-14700K</h4>
+                                <p class="option-specs">20 ядер (8P+12E), до 5.6 GHz, 33MB кэш</p>
+                                <div class="option-price">+350 ₽/час</div>
+                            </div>
+                            <div class="option-selector"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="config-summary">
+                    <div class="summary-header">
+                        <h3>Ваша сборка</h3>
+                        <div class="total-price">
+                            <span class="price-label">Итого</span>
+                            <span class="price-value" id="totalPrice">0 ₽/час</span>
+                        </div>
+                    </div>
+                    
+                    <div class="selected-components" id="selectedComponents">
+                        <!-- Сюда будут добавляться выбранные компоненты -->
+                    </div>
+                    
+                    <div class="config-actions">
+                        <button class="neuromorphic-btn btn-reset">Сбросить</button>
+                        <button class="neuromorphic-btn btn-save">Сохранить</button>
+                        <button class="neuromorphic-btn btn-book primary">Забронировать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AR Menu -->
+    <section id="ar-menu" class="ar-menu-section">
+        <div class="section-header" data-aos="fade-up">
+            <h2>AR <span class="gradient-text">Коктейли</span></h2>
+            <p class="section-subtitle">Наведите камеру на QR-код или используйте AR просмотр для интерактивного изучения меню</p>
+        </div>
+
+        <div class="ar-container">
+            <div class="ar-viewport" data-aos="fade-right">
+                <div class="ar-scene" id="arScene">
+                    <div class="cocktail-model" id="currentCocktail">
+                        <div class="liquid-layer"></div>
+                        <div class="ice-cubes">
+                            <div class="ice-cube"></div>
+                            <div class="ice-cube"></div>
+                            <div class="ice-cube"></div>
+                        </div>
+                        <div class="glass-reflection"></div>
+                    </div>
+                    
+                    <div class="ar-controls">
+                        <button class="neuromorphic-btn ar-btn" id="arToggle">
+                            <span class="btn-icon">👁️</span>
+                            <span class="btn-text">AR View</span>
+                        </button>
+                        <button class="neuromorphic-btn ar-btn" id="pourEffect">
+                            <span class="btn-icon">💧</span>
+                            <span class="btn-text">Наполнить</span>
+                        </button>
+                        <button class="neuromorphic-btn ar-btn" id="lightEffect">
+                            <span class="btn-icon">✨</span>
+                            <span class="btn-text">Подсветка</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cocktail-menu" data-aos="fade-left">
+                <div class="menu-filters">
+                    <button class="neuromorphic-btn filter-btn active" data-filter="all">Все</button>
+                    <button class="neuromorphic-btn filter-btn" data-filter="neon">Неоновые</button>
+                    <button class="neuromorphic-btn filter-btn" data-filter="smoky">Дымные</button>
+                    <button class="neuromorphic-btn filter-btn" data-filter="glowing">Светящиеся</button>
+                </div>
+
+                <div class="cocktail-grid">
+                    <div class="cocktail-card" data-cocktail="cyberpunk" data-color="#00f3ff">
+                        <div class="cocktail-preview" style="background: linear-gradient(135deg, #00f3ff 0%, #9d00ff 100%);"></div>
+                        <div class="cocktail-info">
+                            <h4>CYBERPUNK 2077</h4>
+                            <p class="cocktail-desc">Голубая кюрасао, премиум водка, тоник с имбирем, светящийся лед с активатором</p>
+                            <div class="cocktail-meta">
+                                <span class="cocktail-price">890 ₽</span>
+                                <span class="cocktail-abv">15% ABV</span>
+                            </div>
+                        </div>
+                        <button class="view-ar-btn" data-view="cyberpunk">
+                            <span>AR ПРОСМОТР</span>
+                            <div class="hologram-effect"></div>
+                        </button>
+                    </div>
+                    
+                </div>
+                
+            </div>
+            <div class="cocktail-menu2" data-aos="fade-left">
+                <div class="cocktail-card" data-cocktail="neon-sunset" data-color="#ff00c8">
+                        <div class="cocktail-preview" style="background: linear-gradient(135deg, #ff00c8 0%, #ff9600 100%);"></div>
+                        <div class="cocktail-info">
+                            <h4>NEON SUNSET</h4>
+                            <p class="cocktail-desc">Текила Silver, свежий гренадин, апельсиновый сок премиум, сухой лед для эффекта</p>
+                            <div class="cocktail-meta">
+                                <span class="cocktail-price">950 ₽</span>
+                                <span class="cocktail-abv">18% ABV</span>
+                            </div>
+                        </div>
+                        <button class="view-ar-btn" data-view="neon-sunset">
+                            <span>AR ПРОСМОТР</span>
+                            <div class="hologram-effect"></div>
+                        </button>
+                    </div>
+                    <div class="cocktail-card" data-cocktail="matrix-rain" data-color="#00ff96">
+                        <div class="cocktail-preview" style="background: linear-gradient(135deg, #00ff96 0%, #0099ff 100%);"></div>
+                        <div class="cocktail-info">
+                            <h4>MATRIX RAIN</h4>
+                            <p class="cocktail-desc">Абсент, ликер из киви, тоник с черникой, светящиеся капли по технологии LED</p>
+                            <div class="cocktail-meta">
+                                <span class="cocktail-price">1100 ₽</span>
+                                <span class="cocktail-abv">22% ABV</span>
+                            </div>
+                        </div>
+                        <button class="view-ar-btn" data-view="matrix-rain">
+                            <span>AR ПРОСМОТР</span>
+                            <div class="hologram-effect"></div>
+                        </button>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Франшиза -->
+    <section id="franchise" class="franchise">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Франшиза <span class="gradient-text">NEXUS</span></h2>
+            <p class="section-subtitle">Стань частью сети футуристичных клубов нового поколения с полной поддержкой</p>
+        </div>
+
+        <div class="franchise-container">
+            <div class="franchise-text" data-aos="fade-right">
+                <h2>Франшиза <span class="gradient-text">NEXUS</span></h2>
+                <p class="subtitle">Откройте собственный кибер-клуб премиум класса с готовой бизнес-моделью и полной поддержкой на каждом этапе</p>
+                <ul class="franchise-list">
+                    <li>Полный пакет документации и стандартов ведения бизнеса</li>
+                    <li>Индивидуальная поддержка в подборе локации и дизайна помещения</li>
+                    <li>Маркетинговая стратегия и полный бренд-бук</li>
+                    <li>Обучение управляющего и обслуживающего персонала</li>
+                    <li>Доступ к единой IT-платформе управления и аналитики</li>
+                    <li>Постоянная консультационная поддержка 24/7</li>
+                    <li>Эксклюзивные закупочные условия у поставщиков оборудования</li>
+                    <li>Готовые бизнес-процессы и операционные стандарты</li>
+                </ul>
+                <div class="franchise-stats">
+                    <p><strong>3.5 млн. руб.</strong> Стартовые инвестиции</p>
+                    <p><strong>12-18 мес.</strong> Средняя окупаемость</p>
+                    <p><strong>25-35%</strong> Годовая рентабельность</p>
+                </div>
+            </div>
+            <div class="franchise-form" data-aos="fade-left">
+                <h3>Запросить бизнес-план</h3>
+                <form id="franchiseForm">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                    <input type="tel" name="phone" placeholder="Телефон" required>
+                    <input type="email" name="email" placeholder="E-mail" required>
+                    <input type="text" name="city" placeholder="Город для открытия">
+                    <textarea name="message" placeholder="Ваш опыт в бизнесе и пожелания"></textarea>
+                    <button type="submit" class="btn-submit">Отправить запрос</button>
+                </form>
+                <p class="form-note">Мы свяжемся с вами в течение 24 часов для детальной консультации</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer" id="contacts">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>NEXUS LOUNGE</h3>
+                <p>Футуристичный кибер-клуб нового поколения. Технологии встречаются с комфортом, создавая уникальный иммерсивный опыт.</p>
+                <div class="social-links">
+                    <a href="#" class="neuromorphic-btn" style="padding: 10px 15px;">TG</a>
+                    <a href="#" class="neuromorphic-btn" style="padding: 10px 15px;">VK</a>
+                    <a href="#" class="neuromorphic-btn" style="padding: 10px 15px;">YT</a>
+                    <a href="#" class="neuromorphic-btn" style="padding: 10px 15px;">IG</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>📍 Москва, ул. Кибернетическая, 42</p>
+                <p>📞 +7 (999) 123-45-67</p>
+                <p>✉️ info@nexuslounge.ru</p>
+                <p>🕒 Ежедневно 12:00 - 06:00</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Быстрые ссылки</h3>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 10px;"><a href="#home" style="color: #a0a0c0; text-decoration: none;">Главная</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#about" style="color: #a0a0c0; text-decoration: none;">О нас</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#interactive-map" style="color: #a0a0c0; text-decoration: none;">Карта клуба</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#pc-configurator" style="color: #a0a0c0; text-decoration: none;">Конфигуратор</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#franchise" style="color: #a0a0c0; text-decoration: none;">Франшиза</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Подписка</h3>
+                <p>Получайте первыми информацию об акциях, ивентах и эксклюзивных предложениях</p>
+                <input type="email" placeholder="Ваш email" class="neuromorphic-btn" style="width: 100%; margin-bottom: 10px; background: rgba(0,0,0,0.3);">
+                <button class="neuromorphic-btn primary" style="width: 100%;">Подписаться</button>
+            </div>
+        </div>
+        
+        <div class="footer-bottom" style="text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); color: #a0a0c0;">
+            <p>© 2024 NEXUS LOUNGE. Все права защищены. Любое копирование материалов запрещено.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Инициализация AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Particle System
+        class ParticleSystem {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                if (!this.canvas) return;
+                
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.mouse = { x: 0, y: 0, radius: 100 };
+                
+                this.init();
+                this.animate();
+            }
+            
+            init() {
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+                this.canvas.addEventListener('mousemove', (e) => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    this.mouse.x = e.x - rect.left;
+                    this.mouse.y = e.y - rect.top;
+                });
+                
+                // Создаем частицы
+                for (let i = 0; i < 100; i++) {
+                    this.particles.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        size: Math.random() * 2 + 1,
+                        speedX: Math.random() * 1 - 0.5,
+                        speedY: Math.random() * 1 - 0.5,
+                        color: `rgba(${Math.random() * 100 + 155}, 
+                                  ${Math.random() * 100 + 155}, 
+                                  255, 
+                                  ${Math.random() * 0.3 + 0.1})`
+                    });
+                }
+            }
+            
+            resize() {
+                this.canvas.width = this.canvas.offsetWidth;
+                this.canvas.height = this.canvas.offsetHeight;
+            }
+            
+            animate() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // Обновляем и рисуем частицы
+                this.particles.forEach(p => {
+                    // Движение
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    
+                    // Отскок от краев
+                    if (p.x > this.canvas.width || p.x < 0) p.speedX *= -1;
+                    if (p.y > this.canvas.height || p.y < 0) p.speedY *= -1;
+                    
+                    // Взаимодействие с курсором
+                    const dx = this.mouse.x - p.x;
+                    const dy = this.mouse.y - p.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < this.mouse.radius) {
+                        const angle = Math.atan2(dy, dx);
+                        const force = (this.mouse.radius - distance) / this.mouse.radius;
+                        p.x -= Math.cos(angle) * force * 3;
+                        p.y -= Math.sin(angle) * force * 3;
+                    }
+                    
+                    // Рисуем частицу
+                    this.ctx.beginPath();
+                    this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    this.ctx.fillStyle = p.color;
+                    this.ctx.fill();
+                    
+                    // Рисуем линии между близкими частицами
+                    this.particles.forEach(p2 => {
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 80) {
+                            this.ctx.beginPath();
+                            this.ctx.strokeStyle = `rgba(0, 243, 255, ${0.2 * (1 - distance/80)})`;
+                            this.ctx.lineWidth = 0.5;
+                            this.ctx.moveTo(p.x, p.y);
+                            this.ctx.lineTo(p2.x, p2.y);
+                            this.ctx.stroke();
+                        }
+                    });
+                });
+                
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        // Interactive Map
+        class InteractiveMap {
+            constructor() {
+                this.map = document.getElementById('cyberMap');
+                if (!this.map) return;
+                
+                this.zones = [
+                    { id: 1, type: 'gaming', label: 'Гейминг зона', x: 10, y: 10, width: 35, height: 40, 
+                      description: 'Мощные игровые станции с RTX 4090, 240Hz мониторами, профессиональной периферией', seats: 24, rating: '9.8/10', equipment: 'RTX 4090, 240Hz' },
+                    { id: 2, type: 'lounge', label: 'Лаунж зона', x: 50, y: 10, width: 40, height: 35,
+                      description: 'Премиальные диваны и релакс-зоны с панорамным видом и индивидуальными ТВ', seats: 18, rating: '9.5/10', equipment: 'Premium Lounge' },
+                    { id: 3, type: 'vr', label: 'VR Арена', x: 10, y: 55, width: 25, height: 35,
+                      description: 'Виртуальная реальность полного погружения с haptic feedback и трекингом', seats: 8, rating: '9.9/10', equipment: 'VR Pro Full Set' },
+                    { id: 4, type: 'bar', label: 'Неон Бар', x: 40, y: 50, width: 50, height: 40,
+                      description: 'Футуристичный бар с авторскими коктейлями и световыми шоу', seats: 32, rating: '9.7/10', equipment: 'Mixology Station' }
+                ];
+                this.init();
+            }
+
+            init() {
+                this.renderZones();
+                this.setupEventListeners();
+            }
+
+            renderZones() {
+                this.zones.forEach(zone => {
+                    const zoneElement = document.createElement('div');
+                    zoneElement.className = `zone ${zone.type}`;
+                    zoneElement.dataset.id = zone.id;
+                    zoneElement.style.left = `${zone.x}%`;
+                    zoneElement.style.top = `${zone.y}%`;
+                    zoneElement.style.width = `${zone.width}%`;
+                    zoneElement.style.height = `${zone.height}%`;
+
+                    zoneElement.innerHTML = `
+                        <div class="zone-content">
+                            <div class="zone-label">${zone.label}</div>
+                            <div class="zone-hint">Кликни для деталей</div>
+                        </div>
+                    `;
+
+                    this.map.appendChild(zoneElement);
+                });
+            }
+
+            setupEventListeners() {
+                document.querySelectorAll('.zone').forEach(zone => {
+                    zone.addEventListener('click', (e) => {
+                        const zoneId = parseInt(e.currentTarget.dataset.id);
+                        this.selectZone(zoneId);
+                    });
+                    
+                    zone.addEventListener('mouseenter', () => {
+                        zone.classList.add('active');
+                    });
+                    
+                    zone.addEventListener('mouseleave', () => {
+                        if (!zone.classList.contains('selected')) {
+                            zone.classList.remove('active');
+                        }
+                    });
+                });
+            }
+
+            selectZone(zoneId) {
+                const zone = this.zones.find(z => z.id === zoneId);
+                if (!zone) return;
+
+                // Снимаем выделение со всех зон
+                document.querySelectorAll('.zone').forEach(z => {
+                    z.classList.remove('selected');
+                });
+
+                // Обновляем информацию о зоне
+                document.querySelector('.zone-title').textContent = zone.label;
+                document.querySelector('.zone-description').textContent = zone.description;
+                document.querySelectorAll('.stat-value')[0].textContent = zone.seats;
+                document.querySelectorAll('.stat-value')[1].textContent = zone.rating;
+                document.querySelectorAll('.stat-value')[2].textContent = zone.equipment;
+                
+                // Активируем кнопку бронирования
+                const bookBtn = document.querySelector('.book-zone-btn');
+                bookBtn.disabled = false;
+                bookBtn.textContent = `Забронировать ${zone.label}`;
+                bookBtn.dataset.zoneId = zoneId;
+
+                // Обновляем статус
+                const statusIndicator = document.querySelector('.status-indicator');
+                statusIndicator.className = 'status-indicator online';
+                document.querySelector('.status-text').textContent = 'ONLINE';
+
+                // Выделяем выбранную зону
+                const selectedZone = document.querySelector(`[data-id="${zoneId}"]`);
+                selectedZone.classList.add('selected', 'active');
+
+                // Обновляем 3D превью
+                this.generate3DPreview(zone.type);
+            }
+
+            generate3DPreview(zoneType) {
+                const preview = document.getElementById('zone3dView');
+                const colors = {
+                    gaming: 'rgba(0, 243, 255, 0.3)',
+                    lounge: 'rgba(255, 0, 200, 0.3)',
+                    vr: 'rgba(0, 255, 150, 0.3)',
+                    bar: 'rgba(255, 150, 0, 0.3)'
+                };
+
+                preview.style.background = `
+                    radial-gradient(circle at 30% 30%, ${colors[zoneType]} 0%, transparent 50%),
+                    radial-gradient(circle at 70% 70%, ${colors[zoneType].replace('0.3', '0.5')} 0%, transparent 50%),
+                    rgba(10, 15, 30, 0.8)
+                `;
+            }
+        }
+
+        // PC Configurator
+        class PCConfigurator {
+            constructor() {
+                this.selectedComponents = {};
+                this.totalPrice = 0;
+                this.basePrice = 300;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.updateTotalPrice();
+            }
+
+            setupEventListeners() {
+                // Табы конфигуратора
+                document.querySelectorAll('.config-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const tabName = e.target.dataset.tab;
+                        this.switchTab(tabName);
+                    });
+                });
+
+                // Выбор компонентов
+                document.querySelectorAll('.option-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        const component = e.currentTarget.dataset.option;
+                        const price = parseInt(e.currentTarget.dataset.price);
+                        this.selectComponent(component, price, e.currentTarget);
+                    });
+                });
+
+                // Кнопки вращения
+                document.querySelectorAll('.rotate-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const axis = e.target.dataset.axis;
+                        this.rotateModel(axis);
+                    });
+                });
+
+                // Сброс
+                document.querySelector('.btn-reset')?.addEventListener('click', () => {
+                    this.resetConfig();
+                });
+
+                // Бронирование
+                document.querySelector('.btn-book')?.addEventListener('click', () => {
+                    this.bookConfig();
+                });
+            }
+
+            switchTab(tabName) {
+                // Скрыть все вкладки
+                document.querySelectorAll('.config-options').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                document.querySelectorAll('.config-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+
+                // Показать выбранную вкладку
+                document.getElementById(`${tabName}Options`)?.classList.add('active');
+                document.querySelector(`[data-tab="${tabName}"]`)?.classList.add('active');
+            }
+
+            selectComponent(component, price, cardElement) {
+                const category = component.split('-')[0];
+                
+                // Убираем выделение с предыдущих карточек в этой категории
+                document.querySelectorAll(`.option-card[data-option^="${category}"]`).forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                // Выделяем текущую карточку
+                cardElement.classList.add('selected');
+                
+                this.selectedComponents[category] = { name: component, price: price };
+                this.updateTotalPrice();
+                this.updateSelectedComponents();
+                this.update3DModel(category, component);
+            }
+
+            updateTotalPrice() {
+                let total = this.basePrice;
+                Object.values(this.selectedComponents).forEach(comp => {
+                    total += comp.price;
+                });
+
+                this.totalPrice = total;
+                document.getElementById('totalPrice').textContent = `${total} ₽/час`;
+                document.getElementById('pricePerHour').textContent = `${total} ₽`;
+
+                // Обновляем FPS и Benchmark на основе выбранных компонентов
+                let fpsBase = 120;
+                let benchmarkBase = 5000;
+                
+                Object.values(this.selectedComponents).forEach(comp => {
+                    if (comp.name.includes('14900k') || comp.name.includes('7950x')) {
+                        fpsBase += 80;
+                        benchmarkBase += 3000;
+                    } else if (comp.name.includes('14700k')) {
+                        fpsBase += 60;
+                        benchmarkBase += 2000;
+                    }
+                });
+
+                document.getElementById('fpsCounter').textContent = `${Math.min(360, fpsBase)}`;
+                document.getElementById('benchmarkScore').textContent = `${Math.min(15000, benchmarkBase)}`;
+            }
+
+            updateSelectedComponents() {
+                const container = document.getElementById('selectedComponents');
+                container.innerHTML = '';
+                
+                if (Object.keys(this.selectedComponents).length === 0) {
+                    container.innerHTML = '<div class="selected-component" style="text-align: center; color: #a0a0c0;">Выберите компоненты для сборки</div>';
+                    return;
+                }
+                
+                Object.entries(this.selectedComponents).forEach(([category, comp]) => {
+                    const div = document.createElement('div');
+                    div.className = 'selected-component';
+                    div.innerHTML = `
+                        <span>${category.toUpperCase()}: ${comp.name.split('-')[0].toUpperCase()} ${comp.name.split('-')[1]}</span>
+                        <span class="component-price">+${comp.price} ₽/час</span>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+
+            update3DModel(category, component) {
+                // Простая визуализация выбора компонента
+                const modelElement = document.getElementById(`${category}Model`);
+                if (modelElement) {
+                    modelElement.style.opacity = '1';
+                    modelElement.style.background = 'var(--gradient-primary)';
+                    modelElement.style.boxShadow = '0 0 30px rgba(0, 243, 255, 0.5)';
+                }
+            }
+
+            rotateModel(axis) {
+                const model = document.getElementById('pc3dView');
+                const currentTransform = model.style.transform || 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)';
+                
+                let [x, y, z] = [0, 0, 0];
+                const matches = currentTransform.match(/rotateX\(([-\d.]+)deg\).*rotateY\(([-\d.]+)deg\).*rotateZ\(([-\d.]+)deg\)/);
+                if (matches) {
+                    x = parseFloat(matches[1]) || 0;
+                    y = parseFloat(matches[2]) || 0;
+                    z = parseFloat(matches[3]) || 0;
+                }
+                
+                switch(axis) {
+                    case 'x': x += 90; break;
+                    case 'y': y += 90; break;
+                    case 'z': z += 90; break;
+                }
+                
+                model.style.transform = `rotateX(${x}deg) rotateY(${y}deg) rotateZ(${z}deg)`;
+            }
+
+            resetConfig() {
+                this.selectedComponents = {};
+                this.updateTotalPrice();
+                this.updateSelectedComponents();
+                
+                // Сброс 3D модели
+                const model = document.getElementById('pc3dView');
+                model.style.transform = 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)';
+                
+                // Сброс компонентов
+                document.querySelectorAll('.option-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                document.querySelectorAll('.pc-3d-view > div').forEach(div => {
+                    if (!div.classList.contains('pc-base')) {
+                        div.style.opacity = '0';
+                    }
+                });
+            }
+
+            bookConfig() {
+                if (Object.keys(this.selectedComponents).length === 0) {
+                    alert('Пожалуйста, выберите хотя бы один компонент для бронирования');
+                    return;
+                }
+
+                const configSummary = Object.entries(this.selectedComponents)
+                    .map(([cat, comp]) => `${cat.toUpperCase()}: ${comp.name}`)
+                    .join('\n');
+
+                alert(`Ваша конфигурация забронирована!\n\n${configSummary}\n\nИтоговая стоимость: ${this.totalPrice} ₽/час\n\nМенеджер свяжется с вами для подтверждения.`);
+            }
+        }
+
+        // AR Menu
+        class ARMenu {
+            constructor() {
+                this.currentCocktail = 'cyberpunk';
+                this.arActive = false;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.setupCocktailView();
+            }
+
+            setupEventListeners() {
+                // Фильтры коктейлей
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const filter = e.target.dataset.filter;
+                        this.filterCocktails(filter);
+                    });
+                });
+
+                // Кнопки AR
+                document.getElementById('arToggle')?.addEventListener('click', () => {
+                    this.toggleARView();
+                });
+
+                document.getElementById('pourEffect')?.addEventListener('click', () => {
+                    this.pourEffect();
+                });
+
+                document.getElementById('lightEffect')?.addEventListener('click', () => {
+                    this.lightEffect();
+                });
+
+                // Просмотр коктейлей в AR
+                document.querySelectorAll('.view-ar-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const cocktail = e.currentTarget.dataset.view;
+                        this.viewCocktail(cocktail);
+                    });
+                });
+            }
+
+            filterCocktails(filter) {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+
+                const cocktails = document.querySelectorAll('.cocktail-card');
+                cocktails.forEach(cocktail => {
+                    const cocktailType = cocktail.dataset.cocktail;
+                    
+                    if (filter === 'all' || 
+                        (filter === 'neon' && (cocktailType === 'cyberpunk' || cocktailType === 'neon-sunset')) ||
+                        (filter === 'glowing' && cocktailType === 'matrix-rain')) {
+                        cocktail.style.display = 'block';
+                    } else {
+                        cocktail.style.display = 'none';
+                    }
+                });
+            }
+
+            toggleARView() {
+                this.arActive = !this.arActive;
+                const scene = document.getElementById('arScene');
+                const btn = document.getElementById('arToggle');
+                
+                if (this.arActive) {
+                    scene.style.transform = 'rotateY(15deg) rotateX(10deg)';
+                    scene.style.boxShadow = '0 50px 100px rgba(0, 243, 255, 0.3)';
+                    btn.innerHTML = '<span class="btn-icon">📱</span><span class="btn-text">Exit AR</span>';
+                    btn.classList.add('primary');
+                } else {
+                    scene.style.transform = '';
+                    scene.style.boxShadow = '';
+                    btn.innerHTML = '<span class="btn-icon">👁️</span><span class="btn-text">AR View</span>';
+                    btn.classList.remove('primary');
+                }
+            }
+
+            pourEffect() {
+                const cocktail = document.getElementById('currentCocktail');
+                const liquid = cocktail.querySelector('.liquid-layer');
+                
+                liquid.style.height = '100%';
+                setTimeout(() => {
+                    liquid.style.height = '';
+                }, 1000);
+                
+                // Добавляем пузырьки
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        const bubble = document.createElement('div');
+                        bubble.style.cssText = `
+                            position: absolute;
+                            width: 10px;
+                            height: 10px;
+                            background: rgba(255, 255, 255, 0.5);
+                            border-radius: 50%;
+                            bottom: 20px;
+                            left: ${20 + Math.random() * 60}%;
+                            animation: bubbleRise 1s ease-out forwards;
+                        `;
+                        cocktail.appendChild(bubble);
+                        
+                        setTimeout(() => bubble.remove(), 1000);
+                    }, i * 100);
+                }
+            }
+
+            lightEffect() {
+                const cocktail = document.getElementById('currentCocktail');
+                const colors = ['#00f3ff', '#ff00c8', '#00ff96', '#ff9600'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                cocktail.style.filter = `drop-shadow(0 0 40px ${randomColor})`;
+                cocktail.style.background = `linear-gradient(135deg, ${randomColor}, ${this.darkenColor(randomColor, 30)})`;
+                
+                setTimeout(() => {
+                    cocktail.style.filter = '';
+                    this.setupCocktailView();
+                }, 2000);
+            }
+
+            viewCocktail(cocktailName) {
+                this.currentCocktail = cocktailName;
+                this.setupCocktailView();
+                
+                // Анимация перехода
+                const cocktail = document.getElementById('currentCocktail');
+                cocktail.style.transform = 'scale(0) rotate(180deg)';
+                setTimeout(() => {
+                    cocktail.style.transform = 'scale(1) rotate(0deg)';
+                }, 300);
+            }
+
+            setupCocktailView() {
+                const cocktail = document.getElementById('currentCocktail');
+                const colors = {
+                    cyberpunk: '#00f3ff',
+                    'neon-sunset': '#ff00c8',
+                    'matrix-rain': '#00ff96'
+                };
+                
+                const color = colors[this.currentCocktail] || '#00f3ff';
+                cocktail.style.background = `linear-gradient(135deg, ${color}, ${this.darkenColor(color, 30)})`;
+                
+                const liquid = cocktail.querySelector('.liquid-layer');
+                if (liquid) {
+                    liquid.style.background = `linear-gradient(135deg, ${this.lightenColor(color, 40)}, ${color})`;
+                }
+            }
+
+            darkenColor(color, percent) {
+                const num = parseInt(color.slice(1), 16);
+                const amt = Math.round(2.55 * percent);
+                const R = (num >> 16) - amt;
+                const G = (num >> 8 & 0x00FF) - amt;
+                const B = (num & 0x0000FF) - amt;
+                return `#${(0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                    (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                    (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1)}`;
+            }
+
+            lightenColor(color, percent) {
+                const num = parseInt(color.slice(1), 16);
+                const amt = Math.round(2.55 * percent);
+                const R = (num >> 16) + amt;
+                const G = (num >> 8 & 0x00FF) + amt;
+                const B = (num & 0x0000FF) + amt;
+                return `#${(0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                    (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                    (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1)}`;
+            }
+        }
+
+        // Общие функции
+        function scrollToSection(sectionId) {
+            const section = document.querySelector(sectionId);
+            if (section) {
+                window.scrollTo({
+                    top: section.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Плавная прокрутка по якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                e.preventDefault();
+                scrollToSection(href);
+            });
+        });
+
+        // Обработка формы франшизы
+        const franchiseForm = document.getElementById('franchiseForm');
+        if (franchiseForm) {
+            franchiseForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const submitButton = this.querySelector('.btn-submit');
+                const originalText = submitButton.textContent;
+
+                // Имитация отправки
+                submitButton.textContent = 'Отправка...';
+                submitButton.disabled = true;
+
+                setTimeout(() => {
+                    alert('Спасибо! Ваш запрос отправлен. Наш менеджер свяжется с вами в течение 24 часов для детальной консультации.');
+                    franchiseForm.reset();
+                    submitButton.textContent = originalText;
+                    submitButton.disabled = false;
+                }, 1500);
+            });
+        }
+
+        // Эффект параллакса
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const particles = document.getElementById('particleCanvas');
+            if (particles) {
+                particles.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            new ParticleSystem('particleCanvas');
+            new InteractiveMap();
+            new PCConfigurator();
+            new ARMenu();
+            
+            // Добавляем обработчики для всех нейроморфных кнопок
+            document.querySelectorAll('.neuromorphic-btn').forEach(btn => {
+                btn.addEventListener('mousedown', function() {
+                    this.style.transform = 'translateY(4px)';
+                });
+                
+                btn.addEventListener('mouseup', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Добавляем анимацию пузырьков
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes bubbleRise {
+                    0% { transform: translateY(0) scale(1); opacity: 1; }
+                    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Стили для скроллбара
+        const scrollbarStyle = document.createElement('style');
+        scrollbarStyle.textContent = `
+            ::-webkit-scrollbar {
+                width: 10px;
+                height: 10px;
+            }
+            
+            ::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.2);
+                border-radius: 5px;
+            }
+            
+            ::-webkit-scrollbar-thumb {
+                background: linear-gradient(135deg, #00f3ff, #9d00ff);
+                border-radius: 5px;
+                border: 2px solid rgba(0, 0, 0, 0.2);
+            }
+            
+            ::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(135deg, #00ffc8, #ff00a8);
+            }
+            
+            ::selection {
+                background: rgba(0, 243, 255, 0.3);
+                color: white;
+            }
+        `;
+        document.head.appendChild(scrollbarStyle);
+    </script>
+</body>
+</html>
